@@ -1,0 +1,666 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PayClarity | Leave & Salary Calculator</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root{
+--navy:#111a33;
+--blue:#4058f5;
+--darkblue:#2638bd;
+--bg:#f5f7ff;
+--muted:#687590;
+--line:#e1e6f2;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+font-family:'DM Sans',sans-serif;
+background:var(--bg);
+color:var(--navy);
+}
+
+button,input,select{font:inherit}
+button{cursor:pointer}
+
+header{
+height:76px;
+background:white;
+border-bottom:1px solid var(--line);
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 5%;
+position:sticky;
+top:0;
+z-index:10;
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+.logo{
+background:var(--blue);
+color:white;
+padding:11px 15px;
+border-radius:12px;
+font-size:23px;
+font-weight:800;
+box-shadow:0 4px 0 var(--darkblue);
+}
+
+.brand h2{font:800 19px Manrope}
+.brand small{color:var(--muted);font-size:10px}
+
+nav{display:flex;gap:24px}
+nav button{
+border:0;background:none;
+font-weight:600;color:#687590;
+}
+nav button:hover{color:var(--blue)}
+
+.btn{
+border:0;
+padding:13px 19px;
+border-radius:11px;
+font-weight:700;
+}
+.primary{
+background:var(--blue);
+color:white;
+box-shadow:0 4px 0 var(--darkblue);
+}
+.secondary{
+background:white;
+border:1px solid #cbd4eb;
+color:var(--navy);
+}
+
+.hero{
+padding:75px 5%;
+display:grid;
+grid-template-columns:1fr 1fr;
+align-items:center;
+gap:50px;
+background:linear-gradient(120deg,#fff,#eaf0ff);
+}
+
+.tag{
+display:inline-block;
+padding:10px 15px;
+background:white;
+border:1px solid var(--line);
+border-radius:30px;
+color:var(--blue);
+font-size:11px;
+font-weight:800;
+letter-spacing:1px;
+}
+
+.hero h1{
+font:800 clamp(42px,5vw,65px)/1.1 Manrope;
+margin:25px 0;
+letter-spacing:-2px;
+}
+
+.hero h1 span{color:var(--blue)}
+.hero p{
+color:var(--muted);
+line-height:1.8;
+max-width:490px;
+}
+
+.actions{display:flex;gap:12px;margin:28px 0}
+
+.visual{
+height:440px;
+background:#dfe7ff;
+border:2px solid var(--navy);
+border-radius:30px;
+box-shadow:9px 9px 0 var(--navy);
+position:relative;
+display:grid;
+place-items:center;
+}
+
+.mascot-box{
+position:absolute;
+inset:22px;
+background:white;
+border-radius:22px;
+display:grid;
+place-items:center;
+overflow:hidden;
+}
+
+.mascot{
+width:90%;
+height:90%;
+object-fit:contain;
+mix-blend-mode:multiply;
+}
+
+.mascot-label{
+position:absolute;
+top:12px;
+left:15px;
+background:var(--navy);
+color:white;
+padding:12px 17px;
+border-radius:25px;
+font-size:10px;
+font-weight:800;
+z-index:2;
+}
+
+.float{
+position:absolute;
+background:white;
+padding:13px 16px;
+border:1px solid var(--navy);
+border-radius:13px;
+box-shadow:4px 4px 0 var(--navy);
+font-weight:700;
+font-size:13px;
+}
+.float small{
+display:block;
+font-size:9px;
+color:var(--muted);
+margin-bottom:4px;
+}
+.f1{right:-15px;top:55px}
+.f2{right:-15px;bottom:80px}
+.f3{left:-15px;bottom:15px}
+
+.features{
+margin:30px 5%;
+padding:25px;
+background:white;
+border-radius:18px;
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:15px;
+}
+
+.feature{
+display:flex;
+align-items:center;
+gap:12px;
+}
+.feature-icon{
+background:#e9edff;
+color:var(--blue);
+padding:13px;
+border-radius:12px;
+font-size:19px;
+}
+.feature b{font-size:13px}
+.feature small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+
+.page{
+max-width:1100px;
+margin:auto;
+padding:55px 20px;
+min-height:70vh;
+}
+
+.page-title{margin-bottom:30px}
+.page-title small{
+color:var(--blue);
+font-weight:800;
+letter-spacing:1px;
+}
+.page-title h1{
+font:800 34px Manrope;
+margin:10px 0;
+}
+.page-title p{color:var(--muted);font-size:14px}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:16px;
+}
+
+.card{
+background:white;
+border:1px solid var(--line);
+border-radius:16px;
+padding:23px;
+box-shadow:0 8px 24px #17264a08;
+}
+
+.company{
+display:flex;
+align-items:center;
+gap:15px;
+cursor:pointer;
+}
+.company:hover{border-color:var(--blue)}
+.company-logo{
+background:#e9edff;
+color:var(--blue);
+padding:14px;
+border-radius:12px;
+font-weight:800;
+}
+.company p{font-size:11px;color:var(--muted);margin-top:5px}
+
+.form{
+display:grid;
+gap:16px;
+}
+.form label{
+font-size:12px;
+font-weight:700;
+}
+.form input,.form select{
+display:block;
+width:100%;
+padding:13px;
+border:1px solid #dce3f2;
+border-radius:10px;
+margin-top:8px;
+outline:none;
+}
+.form input:focus,.form select:focus{
+border-color:var(--blue);
+}
+
+.metrics{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:15px;
+margin-bottom:20px;
+}
+.metric{
+background:white;
+padding:20px;
+border:1px solid var(--line);
+border-radius:15px;
+}
+.metric small{color:var(--muted)}
+.metric h2{font:800 25px Manrope;margin-top:12px}
+
+.panda-tip{
+display:flex;
+align-items:center;
+gap:17px;
+background:#edf1ff;
+padding:15px;
+border-radius:15px;
+margin:20px 0;
+}
+.panda-tip img{
+width:80px;
+height:80px;
+object-fit:contain;
+mix-blend-mode:multiply;
+}
+.panda-tip p{font-size:12px;color:var(--muted);margin-top:5px}
+
+.progress{
+height:9px;
+background:#e9edff;
+border-radius:20px;
+margin:10px 0 20px;
+overflow:hidden;
+}
+.progress span{
+display:block;
+height:100%;
+background:var(--blue);
+}
+
+.result{
+background:linear-gradient(135deg,#111a33,#263b83);
+color:white;
+border-radius:17px;
+padding:25px;
+}
+.result small{color:#bdc9ff}
+.result h1{font:800 36px Manrope;margin:15px 0}
+.result p{font-size:12px;color:#d6def9}
+
+.row{
+display:flex;
+justify-content:space-between;
+padding:13px 0;
+border-bottom:1px solid #ffffff30;
+font-size:13px;
+}
+
+.policy{
+background:white;
+border:1px solid var(--line);
+padding:22px;
+border-radius:15px;
+}
+.policy h3{margin-bottom:15px}
+.policy p{font-size:13px;color:var(--muted);margin:10px 0}
+
+.faq details{
+background:white;
+padding:18px;
+border-radius:12px;
+margin-bottom:12px;
+}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{font-size:13px;color:var(--muted);margin-top:12px;line-height:1.6}
+
+footer{
+background:var(--navy);
+color:white;
+padding:35px 5%;
+}
+footer p{color:#aab5d0;font-size:12px;margin-top:8px}
+
+.hidden{display:none!important}
+.back{background:none;border:0;color:var(--blue);font-weight:700;margin-bottom:20px}
+
+@media(max-width:800px){
+nav{display:none}
+.hero{grid-template-columns:1fr;padding:45px 6%}
+.visual{height:350px}
+.features{grid-template-columns:repeat(2,1fr)}
+.metrics{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:550px){
+.grid{grid-template-columns:1fr}
+.features{grid-template-columns:1fr 1fr}
+.hero h1{font-size:43px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="brand">
+<div class="logo">P</div>
+<div>
+<h2>PayClarity</h2>
+<small>LEAVE & PAY, MADE CLEAR.</small>
+</div>
+</div>
+
+<nav>
+<button onclick="home()">Home</button>
+<button onclick="companies()">Companies</button>
+<button onclick="policies()">Policies</button>
+<button onclick="faqs()">FAQs</button>
+</nav>
+
+<button class="btn primary" onclick="companies()">Employee Login →</button>
+</header>
+
+<main id="app"></main>
+
+<footer>
+<h2>PayClarity</h2>
+<p>Know your leave. Know your salary.<br>Make smarter decisions.</p>
+</footer>
+
+<script>
+
+// YOUR EMBEDDED MASCOT IMAGE
+const PANDA = "data:image/webp;base64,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";
+
+let companiesData = [
+{name:"Northstar Technologies",short:"NT",industry:"IT",paid:18,sick:8,casual:6,salary:55000,basis:30},
+{name:"BluePeak Solutions",short:"BP",industry:"Software",paid:15,sick:10,casual:6,salary:48000,basis:26},
+{name:"NovaCore Systems",short:"NC",industry:"Engineering",paid:20,sick:7,casual:5,salary:62000,basis:30},
+{name:"Greenfield Retail",short:"GR",industry:"Retail",paid:12,sick:6,casual:6,salary:32000,basis:26}
+];
+
+let selected=null;
+let employeeName="";
+let employeeId="";
+let leaves=2;
+
+const app=document.getElementById("app");
+
+function home(){
+app.innerHTML=`
+<section class="hero">
+<div>
+<span class="tag">✦ SMARTER LEAVE DECISIONS START HERE</span>
+<h1>Leave smarter.<br><span>Earn clearer.</span></h1>
+<p>Understand your company's leave policy, track your leave balance, and estimate salary deductions before taking unpaid leave.</p>
+<div class="actions">
+<button class="btn primary" onclick="companies()">Get started →</button>
+<button class="btn secondary" onclick="policies()">Explore policies</button>
+</div>
+</div>
+
+<div class="visual">
+<div class="mascot-box">
+<span class="mascot-label">YOUR PAY BUDDY</span>
+<img class="mascot" src="${PANDA}" alt="PayClarity mascot">
+</div>
+<div class="float f1"><small>LEAVE BALANCE</small>12 days left</div>
+<div class="float f2"><small>ESTIMATED DEDUCTION</small>₹1,833</div>
+<div class="float f3"><small>PAY CLARITY</small>Know before you go</div>
+</div>
+</section>
+
+<section class="features">
+<div class="feature"><span class="feature-icon">▣</span><div><b>Leave balance</b><small>Track your leaves</small></div></div>
+<div class="feature"><span class="feature-icon">₹</span><div><b>Salary estimator</b><small>Calculate deductions</small></div></div>
+<div class="feature"><span class="feature-icon">⌂</span><div><b>Company policies</b><small>Rules in one place</small></div></div>
+<div class="feature"><span class="feature-icon">✓</span><div><b>Clear decisions</b><small>Plan confidently</small></div></div>
+</section>`;
+}
+
+function companies(){
+app.innerHTML=`
+<section class="page">
+<div class="page-title">
+<small>EMPLOYEE WORKSPACE</small>
+<h1>Select your company</h1>
+<p>Choose your organization to continue.</p>
+</div>
+<div class="grid">
+${companiesData.map((c,i)=>`
+<div class="card company" onclick="selectCompany(${i})">
+<span class="company-logo">${c.short}</span>
+<div><b>${c.name}</b><p>${c.industry}</p></div>
+</div>`).join("")}
+</div>
+</section>`;
+}
+
+function selectCompany(i){
+selected=companiesData[i];
+login();
+}
+
+function login(){
+app.innerHTML=`
+<section class="page" style="max-width:620px">
+<button class="back" onclick="companies()">← Back to companies</button>
+<div class="card">
+<div class="page-title">
+<small>EMPLOYEE ACCESS</small>
+<h1>${selected.name}</h1>
+<p>Enter your employee details to continue.</p>
+</div>
+<form class="form" onsubmit="employeeLogin(event)">
+<label>Full name<input id="name" required placeholder="Enter your name"></label>
+<label>Employee ID<input id="id" required placeholder="Enter employee ID"></label>
+<button class="btn primary">Continue →</button>
+</form>
+<p style="font-size:11px;color:gray;margin-top:15px">Demo prototype: employee details are not verified.</p>
+</div>
+</section>`;
+}
+
+function employeeLogin(e){
+e.preventDefault();
+employeeName=document.getElementById("name").value;
+employeeId=document.getElementById("id").value;
+dashboard();
+}
+
+function dashboard(){
+let daily=selected.salary/selected.basis;
+let used=Math.min(leaves,selected.paid);
+
+app.innerHTML=`
+<section class="page">
+<div class="page-title">
+<small>EMPLOYEE DASHBOARD</small>
+<h1>Welcome, ${employeeName} 👋</h1>
+<p>${selected.name} · Employee ID: ${employeeId}</p>
+</div>
+
+<div class="metrics">
+<div class="metric"><small>Paid leaves/year</small><h2>${selected.paid}</h2></div>
+<div class="metric"><small>Sick leaves/year</small><h2>${selected.sick}</h2></div>
+<div class="metric"><small>Casual leaves/year</small><h2>${selected.casual}</h2></div>
+<div class="metric"><small>Monthly salary</small><h2>₹${selected.salary.toLocaleString("en-IN")}</h2></div>
+</div>
+
+<div class="panda-tip">
+<img src="${PANDA}" alt="PayClarity mascot">
+<div><b>A little PayClarity tip!</b><p>Plan before you apply. Check your leave balance and estimate your salary impact.</p></div>
+</div>
+
+<div class="grid">
+<div class="card">
+<h3>Your leave balance</h3>
+<p style="margin-top:18px">Paid leave: ${selected.paid-used} / ${selected.paid} remaining</p>
+<div class="progress"><span style="width:${used/selected.paid*100}%"></span></div>
+<p>Sick leave: ${selected.sick} days</p>
+<div class="progress"><span style="width:0%"></span></div>
+<p>Casual leave: ${selected.casual} days</p>
+<div class="progress"><span style="width:0%"></span></div>
+</div>
+
+<div class="card">
+<h3>Company policy</h3>
+<p style="margin-top:18px">Salary basis: ${selected.basis} days</p>
+<p style="margin-top:15px">Paid leave: ${selected.paid} days</p>
+<p style="margin-top:15px">Sick leave: ${selected.sick} days</p>
+<p style="margin-top:15px">Casual leave: ${selected.casual} days</p>
+</div>
+</div>
+
+<br>
+<button class="btn primary" onclick="calculator()">Calculate salary impact →</button>
+</section>`;
+}
+
+function calculator(){
+if(!selected){companies();return}
+let daily=selected.salary/selected.basis;
+
+app.innerHTML=`
+<section class="page">
+<div class="page-title">
+<small>SALARY CALCULATOR</small>
+<h1>Calculate your salary deduction</h1>
+<p>Estimate the impact of unpaid leaves on your salary.</p>
+</div>
+
+<div class="grid">
+<div class="card">
+<form class="form" onsubmit="calculate(event)">
+<label>Monthly salary<input id="salary" type="number" value="${selected.salary}" min="0" required></label>
+<label>Salary calculation basis
+<select id="basis">
+<option value="30" ${selected.basis===30?"selected":""}>30 days</option>
+<option value="26" ${selected.basis===26?"selected":""}>26 working days</option>
+<option value="22" ${selected.basis===22?"selected":""}>22 working days</option>
+</select>
+</label>
+<label>Number of unpaid leaves<input id="leave" type="number" min="0" max="31" value="2" required></label>
+<button class="btn primary">Calculate now →</button>
+</form>
+</div>
+<div class="result" id="answer">
+<small>YOUR ESTIMATED RESULT</small>
+<h1>₹0</h1>
+<p>Enter your details and calculate.</p>
+</div>
+</div>
+</section>`;
+}
+
+function calculate(e){
+e.preventDefault();
+let salary=Number(document.getElementById("salary").value);
+let basis=Number(document.getElementById("basis").value);
+let leave=Number(document.getElementById("leave").value);
+
+let daily=salary/basis;
+let deduction=daily*leave;
+let finalSalary=salary-deduction;
+
+document.getElementById("answer").innerHTML=`
+<small>ESTIMATED SALARY DEDUCTION</small>
+<h1>₹${deduction.toLocaleString("en-IN",{maximumFractionDigits:2})}</h1>
+<p>For ${leave} unpaid leave days.</p>
+<hr style="border-color:#ffffff40;margin:20px 0">
+<div class="row"><span>Daily salary</span><b>₹${daily.toFixed(2)}</b></div>
+<div class="row"><span>Unpaid leaves</span><b>${leave} days</b></div>
+<div class="row"><span>Original salary</span><b>₹${salary.toLocaleString("en-IN")}</b></div>
+<div class="row"><span>Final estimated salary</span><b>₹${finalSalary.toLocaleString("en-IN",{maximumFractionDigits:2})}</b></div>
+<p style="margin-top:15px">This is an estimate. Actual payroll may follow different company rules.</p>`;
+}
+
+function policies(){
+app.innerHTML=`
+<section class="page">
+<div class="page-title">
+<small>POLICY CENTRE</small>
+<h1>Company leave policies</h1>
+<p>Explore sample company leave entitlements.</p>
+</div>
+<div class="grid">
+${companiesData.map(c=>`
+<div class="policy">
+<h3>${c.name}</h3>
+<p>Paid leaves: <b>${c.paid}</b> days/year</p>
+<p>Sick leaves: <b>${c.sick}</b> days/year</p>
+<p>Casual leaves: <b>${c.casual}</b> days/year</p>
+<p>Salary basis: ${c.basis} days</p>
+</div>`).join("")}
+</div>
+<p style="font-size:11px;color:gray;margin-top:20px">All listed companies and policy figures are demo examples, not verified real-world policies.</p>
+</section>`;
+}
+
+function faqs(){
+app.innerHTML=`
+<section class="page" style="max-width:750px">
+<div class="page-title">
+<small>HELP CENTRE</small>
+<h1>Frequently asked questions</h1>
+<p>Everything you need to know about PayClarity.</p>
+</div>
+<div class="faq">
+<details><summary>How is salary deduction calculated?</summary><p>Daily salary is calculated by dividing monthly salary by the selected salary basis. Daily salary is then multiplied by unpaid leave days.</p></details>
+<details><summary>Can I check company leave policies?</summary><p>Yes. Select the Policies section to view the sample leave rules.</p></details>
+<details><summary>Are calculations exact?</summary><p>No. These are estimates. Actual payroll calculations depend on your employer's rules.</p></details>
+<details><summary>Can companies add their own policies?</summary><p>This front-end demo currently uses sample company data. A backend can be added for real company administration.</p></details>
+<details><summary>Does PayClarity store employee details?</summary><p>This demo does not use a secure employee database or real authentication.</p></details>
+</div>
+</section>`;
+}
+
+home();
+
+</script>
+</body>
+</html>
